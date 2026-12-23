@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ЗНАКС · переводчик с языка Ксерома</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗣️</text></svg>"
+    />
+  </head>
+  <body>
+    <div class="bg">
+      <div class="blob b1"></div>
+      <div class="blob b2"></div>
+      <div class="blob b3"></div>
+      <div class="grid"></div>
+    </div>
+
+    <header class="top">
+      <div class="brand">
+        <div class="logo">
+          <span class="logo-mark">Ж</span>
+        </div>
+        <div class="brand-text">
+          <h1>ЗНАКС</h1>
+          <p>переводчик с языка Ксерома на человеческий</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span class="net" id="netBadge" title="Состояние общего словаря">
+          <span class="net-dot"></span><span id="netText">…</span>
+        </span>
+        <button class="ghost-btn" id="dictBtn" title="Словарь">
+          <span class="ic">📚</span><span class="lbl">Словарь</span>
+        </button>
+        <button class="ghost-btn" id="helpBtn" title="Как это работает">
+          <span class="ic">❓</span><span class="lbl">Правила</span>
+        </button>
+        <button class="ghost-btn icon-only" id="themeBtn" title="Тема">
+          🌙
+        </button>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="panes" id="panes">
+        <!-- ВВОД -->
+        <div class="pane pane-in">
+          <div class="pane-head">
+            <span class="dot d1"></span>
+            <h2 id="inTitle">Язык Ксерома</h2>
+            <div class="pane-tools">
+              <button class="tool" id="pasteBtn" title="Вставить из буфера">
+                Вставить
+              </button>
+              <button class="tool" id="clearBtn" title="Очистить">
+                Очистить
+              </button>
+            </div>
+          </div>
+          <textarea
+            id="input"
+            spellcheck="false"
+            placeholder="ЖДРАВСТВУЙТЕСЬЦ/// ВСТАВЬТЕСЬЦ СЮДАСЬЦ ТЕКСТСЦ//////"
+          ></textarea>
+          <div class="pane-foot">
+            <span id="inCount">0 симв.</span>
+          </div>
+        </div>
+
+        <!-- ПЕРЕКЛЮЧАТЕЛЬ -->
+        <button class="swap" id="swapBtn" title="Поменять направление">
+          <svg
+            viewBox="0 0 24 24"
+            width="22"
+            height="22"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M7 16V4M7 4L3 8M7 4l4 4"></path>
+            <path d="M17 8v12M17 20l4-4M17 20l-4-4"></path>
+          </svg>
+        </button>
+
+        <!-- ВЫВОД -->
+        <div class="pane pane-out">
+          <div class="pane-head">
+            <span class="dot d2"></span>
+            <h2 id="outTitle">Русский</h2>
+            <div class="pane-tools">
+              <label
+                class="switch"
+                id="guessWrap"
+                title="Подсвечивать слова, которые движок угадал по правилам"
+              >
+                <input type="checkbox" id="guessToggle" checked />
+                <span class="slider"></span>
+                <span class="switch-lbl">догадки</span>
+              </label>
+              <button class="tool primary" id="copyBtn">Копировать</button>
+            </div>
+          </div>
+          <div id="output" class="output" aria-live="polite"></div>
+          <div class="pane-foot">
+            <span id="stats">—</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ПРИМЕРЫ -->
+      <section class="examples">
+        <div class="ex-head">
+          <h3>Примеры сообщений</h3>
+          <span class="hint">нажми — подставится в поле</span>
+        </div>
+        <div class="chips" id="chips"></div>
+      </section>
+
+      <!-- ШПАРГАЛКА -->
+      <section class="cheat" id="cheat">
+        <h3>Как устроен язык Ксерома</h3>
+        <div class="cards">
+          <article class="card">
+            <div class="card-ic">🔚</div>
+            <h4>Хвосты-паразиты</h4>
+            <p>К слову липнут <b>СЬЦ / СЦ / СЬ / ЕЦ</b>.</p>
+            <p class="ex">
+              <s>ВАМ<b>СЦ</b> НУЖНО<b>СЬЦ</b></s> → вам нужно
+            </p>
+          </article>
+          <article class="card">
+            <div class="card-ic">🅶</div>
+            <h4>Вставная «Г»</h4>
+            <p>Между гласной и согласной влезает лишняя <b>Г</b>.</p>
+            <p class="ex">
+              <s>ПРИ<b>Г</b>НЯТЬ, О<b>Г</b>ЧЕНЬ</s> → принять, очень
+            </p>
+          </article>
+          <article class="card">
+            <div class="card-ic">🅲</div>
+            <h4>Вставная «Ц»</h4>
+            <p>Перед окончанием появляется <b>Ц</b>.</p>
+            <p class="ex">
+              <s>ЛЮД<b>Ц</b>ЕЙ, ФАНАТ<b>Ц</b>Ы</s> → людей, фанаты
+            </p>
+          </article>
+          <article class="card">
+            <div class="card-ic">⧉</div>
+            <h4>Удвоение букв</h4>
+            <p>Первая буква (и не только) дублируется.</p>
+            <p class="ex">
+              <s><b>ВВ</b>, <b>СС</b>, <b>ОО</b>ФИЦИАЛЬНЫЙ</s> → в, с,
+              официальный
+            </p>
+          </article>
+          <article class="card">
+            <div class="card-ic">🔁</div>
+            <h4>Повтор слога</h4>
+            <p>Согласная копируется с прошлого слога.</p>
+            <p class="ex">
+              <s><b>БУ</b>БЕТ, <b>ХУ</b>ХОЖНИК</s> → будет, художник
+            </p>
+          </article>
+          <article class="card">
+            <div class="card-ic">⁄</div>
+            <h4>Пунктуация</h4>
+            <p>
+              <b>/</b> — запятая, <b>///</b> — точка, <b>__</b> — дефис,
+              <b>""</b> — кавычки.
+            </p>
+            <p class="ex">
+              <s>ВОТ/ СЛЕВА__НАПРАВО///</s> → вот, слева-направо.
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span
+        >Движок работает офлайн: словарь + правила. Незнакомое слово разбирается
+        по правилам и подсвечивается как догадка. Общий словарь пополняют
+        зрители, а модератор его утверждает.</span
+      >
+    </footer>
+
+    <!-- МОДАЛКА: СЛОВАРЬ -->
+    <div class="modal" id="dictModal" hidden>
+      <div class="modal-card">
+        <div class="modal-head">
+          <h3>Словарь</h3>
+          <button class="close" data-close>✕</button>
+        </div>
+
+        <div class="tabs" id="dictTabs">
+          <button class="tab active" data-tab="suggest">
+            Предложить слово
+          </button>
+          <button class="tab" data-tab="common">Общий словарь</button>
+          <button class="tab" data-tab="mine">Мои слова</button>
+        </div>
+
+        <!-- предложить в общий словарь -->
+        <section class="tab-body" data-body="suggest">
+          <p class="modal-sub">
+            Знаешь слово Ксерома, которого нет в переводчике? Отправь —
+            модератор проверит и добавит в общий словарь для всех.
+          </p>
+          <div class="field">
+            <label for="sgWord">Как пишет Ксером</label>
+            <input
+              id="sgWord"
+              placeholder="ХОЧМАНЕТСЦ"
+              spellcheck="false"
+              maxlength="48"
+            />
+          </div>
+          <div class="field">
+            <label for="sgMeaning">Что это значит</label>
+            <input
+              id="sgMeaning"
+              placeholder="хочет"
+              spellcheck="false"
+              maxlength="90"
+            />
+          </div>
+          <div class="field">
+            <label for="sgComment"
+              >Пояснение <span class="opt">(необязательно)</span></label
+            >
+            <input
+              id="sgComment"
+              placeholder="откуда слово, из какого поста"
+              maxlength="240"
+            />
+          </div>
+          <div class="field">
+            <label for="sgAuthor"
+              >Твой ник <span class="opt">(необязательно)</span></label
+            >
+            <input id="sgAuthor" placeholder="аноним" maxlength="32" />
+          </div>
+          <div class="submit-row">
+            <button class="tool primary" id="sgSend">
+              Отправить на проверку
+            </button>
+            <span class="submit-note" id="sgNote"></span>
+          </div>
+        </section>
+
+        <!-- одобренные слова -->
+        <section class="tab-body" data-body="common" hidden>
+          <p class="modal-sub">
+            Слова, которые прошли проверку. Они уже работают в переводчике.
+          </p>
+          <input
+            class="search"
+            id="commonSearch"
+            placeholder="поиск по словарю…"
+            spellcheck="false"
+          />
+          <div class="dict-list" id="commonList"></div>
+        </section>
+
+        <!-- личный словарь -->
+        <section class="tab-body" data-body="mine" hidden>
+          <p class="modal-sub">
+            Личные пары — только в твоём браузере, без проверки. Имеют приоритет
+            над общим словарём.
+          </p>
+          <div class="dict-form">
+            <input id="dictKey" placeholder="ХОЧМАНЕТСЦ" spellcheck="false" />
+            <span class="arr">→</span>
+            <input id="dictVal" placeholder="хочет" spellcheck="false" />
+            <button class="tool primary" id="dictAdd">Добавить</button>
+          </div>
+          <div class="dict-list" id="dictList"></div>
+          <div class="modal-foot">
+            <span id="dictCount">Записей: 0</span>
+            <button class="tool danger" id="dictClear">Очистить всё</button>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- МОДАЛКА: ПРАВИЛА -->
+    <div class="modal" id="helpModal" hidden>
+      <div class="modal-card">
+        <div class="modal-head">
+          <h3>Что делает переводчик</h3>
+          <button class="close" data-close>✕</button>
+        </div>
+        <ol class="steps">
+          <li>
+            <b>Прячет ссылки</b>, чтобы <code>https://t.me/...</code> не
+            превратилось в кашу.
+          </li>
+          <li>
+            <b>Ловит фразы</b>: <code>HAPPIES BURZDAYKING</code> → «с днём
+            рождения, король», <code>ZNAKS</code> → «пока».
+          </li>
+          <li>
+            <b>Разбирает каждое слово</b>: словарь → снятие хвостов →
+            схлопывание повторов → удаление вставных «Г» и «Ц» → снова словарь.
+          </li>
+          <li>
+            <b>Чинит пунктуацию</b>: <code>/</code> → запятая,
+            <code>///</code> → точка, <code>____</code> → дефис,
+            <code>""</code> → «ёлочки».
+          </li>
+          <li>
+            <b>Ставит регистр</b>: капс уходит, предложения начинаются с
+            заглавной.
+          </li>
+        </ol>
+        <p class="note">
+          Слова, которых нет в словаре, восстанавливаются правилами и помечаются
+          <span class="guess">пунктиром</span> — наведи, чтобы увидеть оригинал.
+          Если перевод неточный — предложи слово в общий словарь (его проверит
+          модератор) или добавь себе во вкладке «Мои слова».
+        </p>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="glossary.js"></script>
+    <script src="decoder.js"></script>
+    <script src="encoder.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
